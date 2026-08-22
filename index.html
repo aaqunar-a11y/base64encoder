@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<title>Base64 编解码工具 - 在线 Base64 加密/解密转换 | 知办库</title>
+<meta name="description" content="免费在线 Base64 编码解码工具：文本转 Base64、Base64 转文本，支持 UTF-8 中文和 URL-safe 模式，双向转换即时完成。浏览器本地处理，数据不上传。">
+<meta name="keywords" content="base64编码,base64解码,base64加密,base64在线转换,url safe base64,文本转base64">
+<link rel="canonical" href="https://www.zhibanku.com/dev-tools/base64-encoder.html">
+<meta property="og:site_name" content="知办库">
+<meta property="og:title" content="Base64 编解码工具 - 在线转换">
+<meta property="og:description" content="文本与 Base64 双向转换，支持 UTF-8 中文与 URL-safe 模式。100% 浏览器本地处理。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.zhibanku.com/dev-tools/base64-encoder.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Base64 编解码工具","url":"https://www.zhibanku.com/dev-tools/base64-encoder.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"featureList":["文本转 Base64","Base64 转文本","UTF-8 中文支持","URL-safe 模式"]}
+</script>
+<style>
+:root{--primary:#046bd2;--grad:linear-gradient(135deg,#046bd2 0%,#7c3aed 55%,#2563eb 100%);--text:#1f2937;--text-2:#6b7280;--border:#e5e7eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;background:#f6f7fb;color:var(--text);font-size:14px}
+.container{max-width:900px;margin:0 auto;padding:20px}
+.site-header{background:#fff;border-bottom:1px solid var(--border)}
+.header-inner{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:20px}
+.logo{font-size:18px;font-weight:800;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:8px}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--grad);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.main-nav{display:flex;gap:16px;flex-wrap:wrap}
+.main-nav a{color:var(--text-2);text-decoration:none;font-size:14px}
+.main-nav a:hover{color:var(--primary)}
+.hero{background:var(--grad);border-radius:16px;padding:28px 24px;color:#fff;margin-bottom:18px;text-align:center}
+.hero h1{font-size:24px;font-weight:800;margin-bottom:8px}
+.hero p{opacity:.92;font-size:14px}
+.panel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:16px}
+.tool-head{display:flex;justify-content:space-between;font-size:13px;color:var(--text-2);margin-bottom:14px}
+.tool-head .priv{color:#16a34a;font-weight:600}
+textarea{width:100%;height:140px;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font-family:'Consolas','Monaco',monospace;font-size:13px;resize:vertical;outline:none;background:#fff}
+textarea:focus{border-color:var(--primary)}
+textarea[readonly]{background:#f8fafc}
+.btn-row{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{background:var(--grad);color:#fff;border:none;padding:10px 18px;border-radius:8px;font-size:14px;cursor:pointer;transition:filter .15s;font-weight:600}
+button:hover{filter:brightness(1.08)}
+button.ghost{background:#f5f3ff;color:#3730a3;border:1px solid #ddd6fe}
+button.ghost:hover{background:#ede9fe}
+.opt{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--text-2);cursor:pointer;margin-left:6px}
+.opt input{accent-color:#046bd2}
+.sec{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+.sec h2{font-size:18px;margin-bottom:12px;color:#0f172a}
+.sec ol,.sec ul{margin-left:20px;margin-bottom:8px}
+.sec li{margin-bottom:6px;line-height:1.8}
+details{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:600;color:#3730a3}
+details p{margin-top:6px;color:#475569;line-height:1.8}
+.kw{font-size:12px;color:#94a3b8;margin-top:16px}
+.desktop-dl-card{display:flex;gap:14px;background:#fff;border:1px solid #ddd6fe;border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.desktop-dl-icon{font-size:34px;line-height:1}
+.desktop-dl-body{flex:1}
+.desktop-dl-title{font-size:15.5px;font-weight:800;color:#3730a3;margin-bottom:4px}
+.desktop-dl-desc{font-size:13px;color:#4b5563;line-height:1.7;margin-bottom:10px}
+.desktop-dl-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.desktop-dl-btn{background:var(--grad);color:#fff;text-decoration:none;border-radius:8px;padding:8px 16px;font-size:13.5px;font-weight:700;transition:filter .15s}
+.desktop-dl-btn:hover{filter:brightness(1.08)}
+.desktop-dl-btn-ghost{background:#f5f3ff;color:var(--primary);text-decoration:none;border:1px solid #ddd6fe;border-radius:8px;padding:7px 14px;font-size:13.5px;font-weight:600}
+.desktop-dl-btn-ghost:hover{background:#ede9fe}
+.desktop-dl-meta{font-size:12px;color:#6b7280}
+.guide{margin-top:16px;padding:14px 16px;background:#fff;border:1px solid #ddd6fe;border-radius:12px}
+.guide-title{font-weight:700;color:#3730a3;margin-bottom:8px;font-size:13.5px}
+.guide-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.guide-links a{display:inline-block;padding:6px 12px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;color:#4c1d95;font-size:13px;font-weight:600;text-decoration:none}
+.guide-links a:hover{background:#ede9fe}
+.guide-note{font-size:12px;color:var(--text-2)}
+.footer{text-align:center;color:#9ca3af;font-size:12px;padding:20px 0}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/"><span class="logo-mark">知</span>知办库</a>
+    <nav class="main-nav">
+      <a href="/ai/">AI 工具</a><a href="/software/">软件工具</a><a href="/templates/">办公模板</a>
+      <a href="/tutorial/">效率教程</a><a href="/pdf-tools.html">PDF 工具</a><a href="/image-tools.html">图片工具</a>
+      <a href="/dev-tools.html" style="color:#046bd2;font-weight:700">开发工具</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <h1>🔤 Base64 编解码工具</h1>
+    <p>文本与 Base64 双向转换，支持 UTF-8 中文和 URL-safe 模式。100% 本地处理。</p>
+  </div>
+
+  <div class="panel">
+    <div class="tool-head"><span>🔤 Base64 工具</span><span class="priv">🔒 100% 本地处理</span></div>
+    <textarea id="input" placeholder="输入要编码的文本，或要解码的 Base64 字符串..."></textarea>
+    <div class="btn-row">
+      <button onclick="doEncode()">编码 → Base64</button>
+      <button onclick="doDecode()">解码 → 文本</button>
+      <button class="ghost" onclick="swapIO()">⇅ 互换</button>
+      <button class="ghost" onclick="clearAll()">清空</button>
+      <label class="opt"><input type="checkbox" id="urlsafe"> URL-safe 模式</label>
+    </div>
+    <textarea id="output" readonly placeholder="结果将显示在这里..."></textarea>
+  </div>
+
+  <div class="sec">
+    <h2>使用说明</h2>
+    <ol>
+      <li>在输入框输入文本（或 Base64 字符串）。</li>
+      <li>点击 <b>编码</b> 将文本转为 Base64，或点击 <b>解码</b> 反向转换。</li>
+      <li>勾选 <b>URL-safe 模式</b> 可将 +/ 替换为 -_（用于 URL 和文件名）。</li>
+      <li>结果即时显示——不会上传任何内容。</li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <h2>功能特点</h2>
+    <ul>
+      <li>文本 → Base64 编码（UTF-8 中文安全）</li>
+      <li>Base64 → 文本解码（带校验）</li>
+      <li>URL-safe 模式（-_ 代替 +/）</li>
+      <li>双向转换即时完成</li>
+      <li>100% 本地处理 - 隐私安全、速度快</li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <h2>常见问题</h2>
+    <details><summary>什么是 Base64？</summary><p>一种用 64 个 ASCII 字符表示二进制数据的编码方式。常用于在 HTML 中嵌入图片，或在 URL 中传输数据。</p></details>
+    <details><summary>什么是 URL-safe Base64？</summary><p>标准 Base64 使用 + 和 /，这两个字符在 URL 中有特殊含义。URL-safe 模式把它们替换为 - 和 _，这样字符串可直接用于 URL。</p></details>
+    <details><summary>为什么解码失败？</summary><p>请确认输入是有效的 Base64（长度正确、只含 Base64 字符）。如果字符串包含 - 或 _，可能需要勾选 URL-safe 选项。</p></details>
+    <details><summary>Base64 是加密吗？</summary><p>不是——它是编码，不是加密。任何人都可以解码。请用于数据传输，不要用于安全保护。</p></details>
+  </div>
+
+  <p class="kw">关键词：base64编码, base64解码, base64在线转换, url safe base64, 文本转base64, base64加密</p>
+</div>
+
+<footer class="footer">
+  知办库 - AI工具、办公效率、数字化资源分享平台 · <a href="/about.html">关于</a> · <a href="/sitemap.xml">站点地图</a><br>
+  <a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">蜀ICP备2026047460号</a>
+</footer>
+
+<script>
+var input = document.getElementById('input');
+var output = document.getElementById('output');
+var urlsafe = document.getElementById('urlsafe');
+
+function toBase64(str) {
+  var bytes = new TextEncoder().encode(str);
+  var bin = '';
+  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  var b64 = btoa(bin);
+  return urlsafe.checked ? b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') : b64;
+}
+
+function fromBase64(str) {
+  var s = str.trim();
+  if (urlsafe.checked) s = s.replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  var bin = atob(s);
+  var bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function doEncode() {
+  try { output.value = toBase64(input.value); }
+  catch (e) { output.value = ''; }
+}
+function doDecode() {
+  try { output.value = fromBase64(input.value); }
+  catch (e) { output.value = '❌ 无效的 Base64 输入'; }
+}
+function swapIO() { var t = input.value; input.value = output.value; output.value = t; }
+function clearAll() { input.value = ''; output.value = ''; }
+</script>
+</body>
+</html>
